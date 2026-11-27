@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe Id="NFe35250112345678000195550010000000461975289881" versao="4.00">
+    <ide>
+      <cUF>35</cUF>
+      <cNF>97528988</cNF>
+      <natOp>Devolução de compra para comercialização</natOp>
+      <mod>55</mod>
+      <serie>1</serie>
+      <nNF>46</nNF>
+      <dhEmi>2025-01-23T14:13:00-03:00</dhEmi>
+      <tpNF>1</tpNF>
+      <idDest>2</idDest>
+      <tpEmis>1</tpEmis>
+      <cDV>1</cDV>
+      <tpAmb>2</tpAmb>
+      <finNFe>4</finNFe>
+    </ide>
+    <emit>
+      <CNPJ>12345678000195</CNPJ>
+      <xNome>Distribuidora Exemplo de Utilidades Ltda</xNome>
+      <enderEmit>
+        <xMun>São Paulo</xMun>
+        <UF>SP</UF>
+      </enderEmit>
+      <IE>111222333444</IE>
+      <CRT>3</CRT>
+    </emit>
+    <dest>
+      <CNPJ>15282104000103</CNPJ>
+      <xNome>Indústria Amazônia de Eletrodomésticos Ltda</xNome>
+      <enderDest>
+        <UF>AM</UF>
+      </enderDest>
+      <indIEDest>1</indIEDest>
+    </dest>
+    <det nItem="1">
+      <prod>
+        <cProd>CAF-220</cProd>
+        <xProd>Cafeteira elétrica 30 xícaras 220V</xProd>
+        <NCM>85167100</NCM>
+        <CFOP>6202</CFOP>
+        <uCom>UN</uCom>
+        <qCom>2.0000</qCom>
+        <vUnCom>181.32</vUnCom>
+        <vProd>362.64</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>1</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>362.64</vBC>
+            <pICMS>4.00</pICMS>
+            <vICMS>14.51</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <det nItem="2">
+      <prod>
+        <cProd>MIC-220</cProd>
+        <xProd>Micro-ondas 20L 220V</xProd>
+        <NCM>85165000</NCM>
+        <CFOP>6202</CFOP>
+        <uCom>UN</uCom>
+        <qCom>1.0000</qCom>
+        <vUnCom>670.48</vUnCom>
+        <vProd>670.48</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>0</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>670.48</vBC>
+            <pICMS>7.00</pICMS>
+            <vICMS>46.93</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <det nItem="3">
+      <prod>
+        <cProd>FER-110</cProd>
+        <xProd>Ferro de passar a vapor 110V</xProd>
+        <NCM>85164000</NCM>
+        <CFOP>6202</CFOP>
+        <uCom>UN</uCom>
+        <qCom>5.0000</qCom>
+        <vUnCom>119.79</vUnCom>
+        <vProd>598.95</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>0</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>598.95</vBC>
+            <pICMS>7.00</pICMS>
+            <vICMS>41.93</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <total>
+      <ICMSTot>
+        <vBC>1632.07</vBC>
+        <vICMS>103.37</vICMS>
+        <vProd>1632.07</vProd>
+        <vDesc>0.00</vDesc>
+        <vNF>1632.07</vNF>
+      </ICMSTot>
+    </total>
+  </infNFe>
+</NFe>

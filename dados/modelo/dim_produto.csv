@@ -1,0 +1,24 @@
+﻿cod_produto;produto;categoria;ncm;origem;origem_descricao;cst_cadastro
+CAF-110;Cafeteira elétrica 30 xícaras 110V;Eletroportáteis;85167100;1;Importada (importação direta);00
+CAF-220;Cafeteira elétrica 30 xícaras 220V;Eletroportáteis;85167100;1;Importada (importação direta);00
+TOR-110;Torradeira 2 fatias 110V;Eletroportáteis;85167200;1;Importada (importação direta);00
+TOR-220;Torradeira 2 fatias 220V;Eletroportáteis;85167200;1;Importada (importação direta);00
+AIR-110;Fritadeira elétrica sem óleo 4L 110V;Eletroportáteis;85166000;1;Importada (importação direta);00
+AIR-220;Fritadeira elétrica sem óleo 4L 220V;Eletroportáteis;85166000;1;Importada (importação direta);00
+FOR-220;Forno elétrico 44L 220V;Eletroportáteis;85166000;0;Nacional;00
+MIC-110;Micro-ondas 20L 110V;Eletroportáteis;85165000;0;Nacional;00
+MIC-220;Micro-ondas 20L 220V;Eletroportáteis;85165000;0;Nacional;00
+SEC-BIV;Secador de cabelo 1900W bivolt;Eletroportáteis;85163100;1;Importada (importação direta);00
+FER-110;Ferro de passar a vapor 110V;Eletroportáteis;85164000;0;Nacional;00
+FER-220;Ferro de passar a vapor 220V;Eletroportáteis;85164000;0;Nacional;00
+VEN-40;Ventilador de mesa 40cm;Climatização;84145110;0;Nacional;00
+VEN-30;Ventilador de mesa 30cm;Climatização;84145110;0;Nacional;00
+PAN-INX5;Jogo de panelas inox 5 peças;Cozinha;73239300;0;Nacional;00
+PAN-ALU5;Jogo de panelas de alumínio antiaderente 5 peças;Cozinha;76151000;0;Nacional;00
+POT-PLA10;Kit potes plásticos herméticos 10 peças;Cozinha;39241000;0;Nacional;00
+COP-VID6;Jogo de copos de vidro 6 unidades;Cozinha;70133700;0;Nacional;00
+FAC-INX6;Jogo de facas de mesa inox 6 peças;Cozinha;82119100;0;Nacional;00
+TOA-ROS;Toalha de rosto de algodão;Cama, mesa e banho;63026000;0;Nacional;00
+TOA-BAN;Toalha de banho de algodão;Cama, mesa e banho;63026000;0;Nacional;00
+LED-9W;Lâmpada LED 9W bivolt;Iluminação;85395200;1;Importada (importação direta);00
+LED-15W;Lâmpada LED 15W bivolt;Iluminação;85395200;1;Importada (importação direta);00

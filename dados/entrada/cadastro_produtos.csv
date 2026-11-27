@@ -1,0 +1,24 @@
+codigo,descricao,ncm,origem,cst,categoria,preco_tabela
+CAF-110,Cafeteira elétrica 30 xícaras 110V,85167100,1,00,Eletroportáteis,189.90
+CAF-220,Cafeteira elétrica 30 xícaras 220V,85167100,1,00,Eletroportáteis,189.90
+TOR-110,Torradeira 2 fatias 110V,85167200,1,00,Eletroportáteis,129.90
+TOR-220,Torradeira 2 fatias 220V,85167200,1,00,Eletroportáteis,129.90
+AIR-110,Fritadeira elétrica sem óleo 4L 110V,85166000,1,00,Eletroportáteis,399.90
+AIR-220,Fritadeira elétrica sem óleo 4L 220V,85166000,1,00,Eletroportáteis,399.90
+FOR-220,Forno elétrico 44L 220V,85166000,0,00,Eletroportáteis,549.90
+MIC-110,Micro-ondas 20L 110V,85165000,0,00,Eletroportáteis,649.90
+MIC-220,Micro-ondas 20L 220V,85165000,0,00,Eletroportáteis,649.90
+SEC-BIV,Secador de cabelo 1900W bivolt,85163100,1,00,Eletroportáteis,159.90
+FER-110,Ferro de passar a vapor 110V,85164000,0,00,Eletroportáteis,119.90
+FER-220,Ferro de passar a vapor 220V,85164000,0,00,Eletroportáteis,119.90
+VEN-40,Ventilador de mesa 40cm,84145110,0,00,Climatização,229.90
+VEN-30,Ventilador de mesa 30cm,84145110,0,00,Climatização,159.90
+PAN-INX5,Jogo de panelas inox 5 peças,73239300,0,00,Cozinha,459.90
+PAN-ALU5,Jogo de panelas de alumínio antiaderente 5 peças,76151000,0,00,Cozinha,289.90
+POT-PLA10,Kit potes plásticos herméticos 10 peças,39241000,0,00,Cozinha,69.90
+COP-VID6,Jogo de copos de vidro 6 unidades,70133700,0,00,Cozinha,39.90
+FAC-INX6,Jogo de facas de mesa inox 6 peças,82119100,0,00,Cozinha,49.90
+TOA-ROS,Toalha de rosto de algodão,63026000,0,00,"Cama, mesa e banho",24.90
+TOA-BAN,Toalha de banho de algodão,63026000,0,00,"Cama, mesa e banho",54.90
+LED-9W,Lâmpada LED 9W bivolt,85395200,1,00,Iluminação,12.90
+LED-15W,Lâmpada LED 15W bivolt,85395200,1,00,Iluminação,18.90

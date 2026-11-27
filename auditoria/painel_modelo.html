@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoria Fiscal de NF-e</title>
+<meta name="description" content="Painel interativo que audita notas fiscais eletrônicas e calcula o ICMS em risco de autuação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%230f766e'/%3E%3Cpath d='m10.5 16 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f6f8f8; --card: #ffffff; --texto: #0f1f1d; --suave: #5b6b69; --borda: #e2e8e7;
+  --primaria: #0f766e; --primaria-clara: #ccfbf1; --alerta: #e4572e; --alerta-clara: #fde6dd;
+  --media: #d99a00; --media-clara: #fdf1d3; --sombra: 0 1px 2px rgba(15,31,29,.06), 0 4px 16px rgba(15,31,29,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1220; --card: #111a2b; --texto: #e6eef0; --suave: #9fb0b5; --borda: #1f2b40;
+    --primaria: #2dd4bf; --primaria-clara: #0f3b3a; --alerta: #fb8a65; --alerta-clara: #3b1d14;
+    --media: #f5c04a; --media-clara: #3a2e0e; --sombra: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1220; --card: #111a2b; --texto: #e6eef0; --suave: #9fb0b5; --borda: #1f2b40;
+  --primaria: #2dd4bf; --primaria-clara: #0f3b3a; --alerta: #fb8a65; --alerta-clara: #3b1d14;
+  --media: #f5c04a; --media-clara: #3a2e0e; --sombra: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--texto); font: 15px/1.55 Inter, system-ui, sans-serif; }
+.topo { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--borda); }
+.topo .barra { max-width: 1180px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.marca svg { width: 28px; height: 28px; }
+.topo nav { margin-left: auto; display: flex; gap: 6px; }
+.topo nav a, .topo button { color: var(--suave); text-decoration: none; font: inherit; font-size: 14px; padding: 6px 10px;
+  border-radius: 8px; border: 1px solid transparent; background: none; cursor: pointer; }
+.topo nav a:hover, .topo button:hover { color: var(--texto); border-color: var(--borda); }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+.hero { background: linear-gradient(135deg, var(--primaria-clara), var(--card) 60%); border: 1px solid var(--borda);
+  border-radius: 18px; padding: 28px; box-shadow: var(--sombra); }
+.eyebrow { margin: 0 0 6px; color: var(--primaria); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; letter-spacing: -.02em; }
+.lead { margin: 0; color: var(--suave); max-width: 760px; font-size: 16px; }
+h2 { font-size: 20px; margin: 36px 0 4px; letter-spacing: -.01em; }
+.sub { color: var(--suave); margin: 0 0 14px; font-size: 14px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin: 24px 0 18px; }
+.filtro label { display: block; font-size: 12px; font-weight: 600; color: var(--suave); margin-bottom: 4px; }
+select { font: inherit; font-size: 14px; color: var(--texto); background: var(--card); border: 1px solid var(--borda);
+  border-radius: 10px; padding: 7px 10px; min-width: 150px; }
+.grupo { display: inline-flex; border: 1px solid var(--borda); border-radius: 10px; overflow: hidden; background: var(--card); }
+.grupo button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--suave); padding: 7px 12px; cursor: pointer; }
+.grupo button + button { border-left: 1px solid var(--borda); }
+.grupo button[aria-pressed="true"] { background: var(--primaria); color: #fff; }
+:root[data-theme="dark"] .grupo button[aria-pressed="true"] { color: #0b1220; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grupo button[aria-pressed="true"] { color: #0b1220; } }
+.limpar { font: inherit; font-size: 13px; color: var(--primaria); background: none; border: 0; cursor: pointer; padding: 8px 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kpi { background: var(--card); border: 1px solid var(--borda); border-radius: 14px; padding: 16px 18px; box-shadow: var(--sombra); }
+.kpi .rotulo { font-size: 13px; color: var(--suave); }
+.kpi .valor { font-size: 28px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px; }
+.kpi .nota { font-size: 12.5px; color: var(--suave); }
+.kpi.alerta .valor { color: var(--alerta); }
+.resumo { margin-top: 16px; background: var(--card); border: 1px solid var(--borda); border-left: 4px solid var(--primaria);
+  border-radius: 12px; padding: 16px 20px; box-shadow: var(--sombra); }
+.resumo p { margin: 6px 0; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cartao { background: var(--card); border: 1px solid var(--borda); border-radius: 14px; padding: 16px 16px 8px; box-shadow: var(--sombra); min-width: 0; }
+.cartao h3 { margin: 0; font-size: 15px; }
+.cartao .sub { margin: 2px 0 0; font-size: 13px; }
+.grafico { height: 330px; }
+.dica { font-size: 12.5px; color: var(--suave); margin: 0 0 8px; }
+.tabela-topo { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 10px; }
+input[type=search] { font: inherit; font-size: 14px; color: var(--texto); background: var(--card); border: 1px solid var(--borda);
+  border-radius: 10px; padding: 8px 12px; min-width: 260px; }
+.rolagem { overflow-x: auto; border: 1px solid var(--borda); border-radius: 12px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borda); white-space: nowrap; }
+th { font-size: 12px; color: var(--suave); font-weight: 600; background: color-mix(in srgb, var(--bg) 60%, var(--card)); cursor: pointer; user-select: none; }
+td.det { white-space: normal; min-width: 240px; color: var(--suave); }
+td.num, th.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: color-mix(in srgb, var(--primaria-clara) 45%, transparent); }
+.selo { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; }
+.selo.Alta { background: var(--alerta-clara); color: var(--alerta); }
+.selo.Média { background: var(--media-clara); color: var(--media); }
+.paginas { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 10px; font-size: 13px; color: var(--suave); }
+.paginas button { font: inherit; font-size: 13px; border: 1px solid var(--borda); background: var(--card); color: var(--texto); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.paginas button:disabled { opacity: .4; cursor: default; }
+.regras { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.regra { background: var(--card); border: 1px solid var(--borda); border-radius: 12px; padding: 14px 16px; }
+.regra h4 { margin: 0 0 4px; font-size: 14.5px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.regra p { margin: 4px 0 0; font-size: 13.5px; color: var(--suave); }
+.quem { font-size: 12px; color: var(--suave); font-weight: 500; }
+.gaveta { position: fixed; inset: 0 0 0 auto; width: min(440px, 100%); background: var(--card); border-left: 1px solid var(--borda);
+  box-shadow: -8px 0 32px rgba(0,0,0,.15); transform: translateX(100%); transition: transform .2s ease; z-index: 30; padding: 22px; overflow-y: auto; }
+.gaveta.aberta { transform: none; }
+.gaveta h3 { margin: 6px 0 12px; font-size: 18px; }
+.gaveta dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; font-size: 13.5px; }
+.gaveta dt { color: var(--suave); }
+.gaveta dd { margin: 0; word-break: break-all; }
+.gaveta .caixa { margin-top: 16px; background: var(--bg); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+.gaveta .caixa strong { display: block; margin-bottom: 4px; }
+.fechar { float: right; font: inherit; font-size: 20px; line-height: 1; border: 0; background: none; color: var(--suave); cursor: pointer; }
+.fundo { position: fixed; inset: 0; background: rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+.fundo.aberto { opacity: 1; pointer-events: auto; }
+.rodape { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--borda); color: var(--suave); font-size: 13px; }
+.rodape a { color: var(--primaria); }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grade, .regras { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .kpi .valor { font-size: 22px; } .topo nav a.opcional { display: none; } .hero { padding: 20px; } input[type=search] { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="barra">
+    <div class="marca">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="currentColor" style="color:var(--primaria)"/><path d="m10.5 16 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Auditoria Fiscal de NF-e
+    </div>
+    <nav>
+      <a href="#visao">Visão geral</a>
+      <a href="#achados" class="opcional">Achados</a>
+      <a href="#regras" class="opcional">Regras</a>
+      <button id="tema" type="button" aria-label="Alternar tema claro e escuro">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="visao">
+    <p class="eyebrow">Auditoria automatizada · ICMS · NF-e 4.00</p>
+    <h1>Quais notas fiscais vão gerar problema, e quanto isso custa</h1>
+    <p class="lead">Um robô lê o XML de cada NF-e antes da transmissão, confere 8 regras fiscais contra o cadastro
+      e a legislação do ICMS e separa o que a SEFAZ rejeitaria do que ela deixa passar e vira autuação depois.
+      Os dados são fictícios, gerados no leiaute oficial com erros plantados de propósito.</p>
+  </section>
+
+  <div class="filtros" role="group" aria-label="Filtros">
+    <div class="filtro"><label for="f-mes">Mês de emissão</label><select id="f-mes"></select></div>
+    <div class="filtro"><label for="f-uf">UF de destino</label><select id="f-uf"></select></div>
+    <div class="filtro"><label>Tipo de risco</label>
+      <div class="grupo" id="f-tipo">
+        <button type="button" data-v="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-v="fisc" aria-pressed="false">Risco de autuação</button>
+        <button type="button" data-v="sefaz" aria-pressed="false">Rejeição SEFAZ</button>
+      </div>
+    </div>
+    <button class="limpar" id="limpar" type="button">Limpar filtros</button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="rotulo">Notas auditadas</div><div class="valor" id="k-notas">–</div><div class="nota" id="k-valor">–</div></div>
+    <div class="kpi"><div class="rotulo">Notas com inconsistência</div><div class="valor" id="k-erro">–</div><div class="nota" id="k-pct">–</div></div>
+    <div class="kpi alerta"><div class="rotulo">ICMS em risco de autuação</div><div class="valor" id="k-risco">–</div><div class="nota">erros que a SEFAZ não barra</div></div>
+    <div class="kpi"><div class="rotulo">Rejeições evitadas</div><div class="valor" id="k-rej">–</div><div class="nota">notas corrigidas antes de transmitir</div></div>
+  </div>
+
+  <div class="resumo" aria-live="polite">
+    <p class="eyebrow">Resumo do recorte selecionado</p>
+    <div id="resumo"></div>
+  </div>
+
+  <h2>Onde estão os erros</h2>
+  <p class="sub">Clique numa barra para filtrar a lista de achados por aquela regra.</p>
+  <div class="grade">
+    <div class="cartao"><h3>Achados por regra</h3><p class="sub">Cor pela gravidade</p><div class="grafico" id="g-regras"></div></div>
+    <div class="cartao"><h3>Evolução mensal</h3><p class="sub">Notas emitidas e % com inconsistência</p><div class="grafico" id="g-mes"></div></div>
+  </div>
+  <div class="cartao" style="margin-top:16px"><h3>ICMS em risco por UF de destino</h3><p class="sub">Clique num estado para filtrar o painel</p><div class="grafico" id="g-uf" style="height:300px"></div></div>
+
+  <h2 id="achados">Achados da auditoria</h2>
+  <p class="sub">Cada linha é um erro encontrado. Clique para ver o detalhe e como corrigir.</p>
+  <div class="tabela-topo">
+    <input type="search" id="busca" placeholder="Buscar por nota, cliente, produto ou regra" aria-label="Buscar achados">
+    <span class="dica" id="contagem"></span>
+  </div>
+  <div class="rolagem">
+    <table>
+      <thead><tr>
+        <th data-c="numero" class="num">NF</th><th data-c="data">Emissão</th><th data-c="destinatario">Destinatário</th>
+        <th data-c="uf">UF</th><th data-c="regra">Regra</th><th data-c="gravidade">Gravidade</th>
+        <th>Detalhe</th><th data-c="risco" class="num">ICMS em risco</th>
+      </tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </div>
+  <div class="paginas"><span id="pag-info"></span><button id="ant" type="button">Anterior</button><button id="prox" type="button">Próxima</button></div>
+
+  <h2 id="regras">As 8 regras de auditoria</h2>
+  <p class="sub">Baseadas na legislação do ICMS e na rotina de conferência de um escritório fiscal.</p>
+  <div class="regras" id="lista-regras"></div>
+
+  <footer class="rodape">
+    Projeto de portfólio de <strong>Rodrigo Campos</strong>: Python (leitura de XML e regras fiscais), testes automatizados
+    e painel interativo. Código em <a href="https://github.com/RodrigoAp727/auditoria-fiscal-nfe" target="_blank" rel="noopener">github.com/RodrigoAp727/auditoria-fiscal-nfe</a>
+    · <a href="https://www.linkedin.com/in/rodrigo-aparecido-397a0b154/" target="_blank" rel="noopener">LinkedIn</a>.
+    Empresas, CNPJs e notas são fictícios.
+  </footer>
+</main>
+
+<div class="fundo" id="fundo"></div>
+<aside class="gaveta" id="gaveta" aria-hidden="true">
+  <button class="fechar" id="fechar" type="button" aria-label="Fechar">×</button>
+  <div id="gaveta-conteudo"></div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>
+const DADOS = /*__DADOS__*/null;
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESES_LONGOS = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const nf = new Intl.NumberFormat('pt-BR');
+const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const brl0 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const pct = (v) => (v * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+const REGRA = Object.fromEntries(DADOS.regras.map((r) => [r.codigo, r]));
+const NOTAS = DADOS.notas.map(([chave, data, uf, regiao, inter, dev, valor, icms]) => ({ chave, data, uf, regiao, inter, dev, valor, icms, mes: data.slice(0, 7) }));
+const ACHADOS = DADOS.achados.map((a) => ({ ...a, mes: a.data.slice(0, 7), gravidade: REGRA[a.regra].gravidade, fisc: REGRA[a.regra].fiscalizacao, nome: REGRA[a.regra].nome }));
+const estado = { mes: '', uf: '', tipo: 'todos', regra: '', busca: '', ordem: ['risco', -1], pagina: 0 };
+const POR_PAGINA = 12;
+
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const escapar = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nomeMes = (m) => MESES_LONGOS[+m.slice(5) - 1] + ' de ' + m.slice(0, 4);
+
+function preencherFiltros() {
+  const meses = [...new Set(NOTAS.map((n) => n.mes))].sort();
+  document.getElementById('f-mes').innerHTML = '<option value="">Ano inteiro</option>' + meses.map((m) => `<option value="${m}">${nomeMes(m)}</option>`).join('');
+  const ufs = [...new Set(NOTAS.map((n) => n.uf))].sort();
+  document.getElementById('f-uf').innerHTML = '<option value="">Todas</option>' + ufs.map((u) => `<option>${u}</option>`).join('');
+}
+
+function filtrar() {
+  const notas = NOTAS.filter((n) => (!estado.mes || n.mes === estado.mes) && (!estado.uf || n.uf === estado.uf));
+  const chaves = new Set(notas.map((n) => n.chave));
+  const achados = ACHADOS.filter((a) => chaves.has(a.chave)
+    && (estado.tipo === 'todos' || (estado.tipo === 'fisc') === a.fisc));
+  return { notas, achados };
+}
+
+function atualizar() {
+  const { notas, achados } = filtrar();
+  const comErro = new Set(achados.map((a) => a.chave));
+  const risco = achados.filter((a) => a.fisc).reduce((s, a) => s + a.risco, 0);
+  const rejeicoes = new Set(achados.filter((a) => !a.fisc).map((a) => a.chave)).size;
+  document.getElementById('k-notas').textContent = nf.format(notas.length);
+  document.getElementById('k-valor').textContent = brl0.format(notas.reduce((s, n) => s + n.valor, 0)) + ' em notas';
+  document.getElementById('k-erro').textContent = nf.format(comErro.size);
+  document.getElementById('k-pct').textContent = notas.length ? pct(comErro.size / notas.length) + ' das notas' : '–';
+  document.getElementById('k-risco').textContent = brl.format(risco);
+  document.getElementById('k-rej').textContent = nf.format(rejeicoes);
+  escreverResumo(notas, achados, comErro, risco);
+  desenharRegras(achados);
+  desenharMeses(achados);
+  desenharUFs(achados);
+  desenharTabela(achados);
+}
+
+function escreverResumo(notas, achados, comErro, risco) {
+  const recorte = (estado.mes ? `Em ${nomeMes(estado.mes)}` : 'No ano') + (estado.uf ? `, nas notas para ${estado.uf}` : '');
+  if (!notas.length) { document.getElementById('resumo').innerHTML = '<p>Nenhuma nota neste recorte.</p>'; return; }
+  if (!achados.length) {
+    document.getElementById('resumo').innerHTML = `<p>${recorte}, as <strong>${nf.format(notas.length)} notas</strong> auditadas passaram em todas as regras deste filtro.</p>`;
+    return;
+  }
+  const contagem = {};
+  achados.forEach((a) => { contagem[a.regra] = (contagem[a.regra] || 0) + 1; });
+  const [topo, qtdTopo] = Object.entries(contagem).sort((a, b) => b[1] - a[1])[0];
+  const porUf = {};
+  achados.filter((a) => a.fisc).forEach((a) => { porUf[a.uf] = (porUf[a.uf] || 0) + a.risco; });
+  const [ufTopo, riscoUf] = Object.entries(porUf).sort((a, b) => b[1] - a[1])[0] || [];
+  const aliq = achados.filter((a) => a.regra === 'ALIQ_ICMS');
+  let texto = `<p>${recorte}, <strong>${nf.format(comErro.size)} de ${nf.format(notas.length)} notas (${pct(comErro.size / notas.length)})</strong> tinham ao menos um erro. `
+    + `O erro mais frequente foi <strong>${REGRA[topo].nome}</strong> (${nf.format(qtdTopo)} ${qtdTopo === 1 ? 'ocorrência' : 'ocorrências'}).</p>`;
+  if (risco > 0) {
+    texto += `<p>Os erros que a SEFAZ não barra somam <strong>${brl.format(risco)} de ICMS</strong> destacado errado`
+      + (ufTopo && !estado.uf ? `, e a maior parte está nas vendas para <strong>${ufTopo}</strong> (${brl.format(riscoUf)})` : '') + '. '
+      + (aliq.length ? `Em ${nf.format(aliq.length)} ${aliq.length === 1 ? 'item' : 'itens'} a alíquota estava errada, como importado vendido para outro estado sem os 4% da Resolução do Senado 13/2012.` : '')
+      + '</p>';
+  }
+  document.getElementById('resumo').innerHTML = texto;
+}
+
+const graficos = {};
+function grafico(id) {
+  if (!graficos[id]) graficos[id] = echarts.init(document.getElementById(id), null, { renderer: 'svg' });
+  return graficos[id];
+}
+const eixo = () => ({ axisLabel: { color: css('--suave') }, axisLine: { lineStyle: { color: css('--borda') } }, splitLine: { lineStyle: { color: css('--borda') } } });
+const corGravidade = (g) => (g === 'Alta' ? css('--alerta') : css('--media'));
+
+function desenharRegras(achados) {
+  const contagem = Object.fromEntries(DADOS.regras.map((r) => [r.codigo, 0]));
+  achados.forEach((a) => contagem[a.regra]++);
+  const itens = DADOS.regras.map((r) => ({ r, v: contagem[r.codigo] })).sort((a, b) => a.v - b.v);
+  grafico('g-regras').setOption({
+    grid: { left: 8, right: 36, top: 8, bottom: 8, containLabel: true },
+    tooltip: { trigger: 'item', formatter: (p) => `${p.name}<br><strong>${nf.format(p.value)}</strong> achados · ${REGRA[p.data.codigo].quem}` },
+    xAxis: { type: 'value', minInterval: 1, ...eixo() },
+    yAxis: { type: 'category', data: itens.map((i) => i.r.nome), ...eixo(), axisLabel: { color: css('--texto'), width: 190, overflow: 'truncate' } },
+    series: [{ type: 'bar', barWidth: '62%', label: { show: true, position: 'right', color: css('--suave') },
+      data: itens.map((i) => ({ value: i.v, codigo: i.r.codigo, itemStyle: { color: corGravidade(i.r.gravidade), opacity: !estado.regra || estado.regra === i.r.codigo ? 1 : 0.3, borderRadius: [0, 6, 6, 0] } })) }],
+  }, true);
+}
+
+function desenharMeses(achados) {
+  const meses = [...new Set(NOTAS.map((n) => n.mes))].sort();
+  const notasUf = NOTAS.filter((n) => !estado.uf || n.uf === estado.uf);
+  const total = meses.map((m) => notasUf.filter((n) => n.mes === m).length);
+  const doMes = (m) => new Set(achados.filter((a) => a.mes === m).map((a) => a.chave)).size;
+  const erro = meses.map(doMes);
+  grafico('g-mes').setOption({
+    grid: { left: 8, right: 8, top: 34, bottom: 8, containLabel: true },
+    legend: { top: 0, textStyle: { color: css('--suave') } },
+    tooltip: { trigger: 'axis', valueFormatter: (v) => (v < 1 && v > 0 ? pct(v) : nf.format(v)) },
+    xAxis: { type: 'category', data: meses.map((m) => MESES[+m.slice(5) - 1]), ...eixo() },
+    yAxis: [{ type: 'value', ...eixo() }, { type: 'value', ...eixo(), splitLine: { show: false }, axisLabel: { color: css('--suave'), formatter: (v) => Math.round(v * 100) + '%' } }],
+    series: [
+      { name: 'Notas emitidas', type: 'bar', data: total, itemStyle: { color: css('--primaria'), opacity: 0.35, borderRadius: [4, 4, 0, 0] } },
+      { name: 'Com inconsistência', type: 'bar', data: erro, barGap: '-100%', itemStyle: { color: css('--primaria'), borderRadius: [4, 4, 0, 0] } },
+      { name: '% com inconsistência', type: 'line', yAxisIndex: 1, smooth: true, symbolSize: 6, data: meses.map((m, i) => (total[i] ? erro[i] / total[i] : 0)), itemStyle: { color: css('--alerta') } },
+    ],
+  }, true);
+}
+
+function desenharUFs(achados) {
+  const porUf = {};
+  achados.filter((a) => a.fisc).forEach((a) => { porUf[a.uf] = (porUf[a.uf] || 0) + a.risco; });
+  const itens = Object.entries(porUf).filter((i) => i[1] >= 0.01).sort((a, b) => b[1] - a[1]);
+  grafico('g-uf').setOption({
+    grid: { left: 8, right: 8, top: 16, bottom: 8, containLabel: true },
+    tooltip: { trigger: 'item', formatter: (p) => `${p.name}<br><strong>${brl.format(p.value)}</strong> de ICMS em risco` },
+    xAxis: { type: 'category', data: itens.map((i) => i[0]), ...eixo() },
+    yAxis: { type: 'value', ...eixo(), axisLabel: { color: css('--suave'), formatter: (v) => brl0.format(v) } },
+    series: [{ type: 'bar', data: itens.map((i) => ({ value: Math.round(i[1] * 100) / 100, itemStyle: { color: css('--alerta'), opacity: !estado.uf || estado.uf === i[0] ? 1 : 0.3, borderRadius: [5, 5, 0, 0] } })) }],
+    graphic: itens.length ? [] : [{ type: 'text', left: 'center', top: 'middle', style: { text: 'Sem ICMS em risco neste recorte', fill: css('--suave'), fontSize: 14 } }],
+  }, true);
+}
+
+function desenharTabela(achados) {
+  const termo = estado.busca.toLowerCase();
+  let linhas = achados.filter((a) => (!estado.regra || a.regra === estado.regra)
+    && (!termo || [a.numero, a.destinatario, a.produto, a.nome, a.detalhe, a.uf].join(' ').toLowerCase().includes(termo)));
+  const [col, dir] = estado.ordem;
+  linhas.sort((a, b) => (a[col] > b[col] ? dir : a[col] < b[col] ? -dir : 0));
+  const paginas = Math.max(1, Math.ceil(linhas.length / POR_PAGINA));
+  estado.pagina = Math.min(estado.pagina, paginas - 1);
+  const pagina = linhas.slice(estado.pagina * POR_PAGINA, (estado.pagina + 1) * POR_PAGINA);
+  document.getElementById('linhas').innerHTML = pagina.map((a) => `
+    <tr data-i="${ACHADOS.indexOf(a)}" tabindex="0">
+      <td class="num">${a.numero}</td><td>${a.data.split('-').reverse().join('/')}</td><td>${escapar(a.destinatario)}</td><td>${a.uf}</td>
+      <td>${escapar(a.nome)}</td><td><span class="selo ${a.gravidade}">${a.gravidade}</span></td>
+      <td class="det">${escapar(a.detalhe)}</td><td class="num">${a.fisc ? brl.format(a.risco) : '–'}</td>
+    </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--suave);padding:24px">Nenhum achado com esses filtros.</td></tr>';
+  document.getElementById('contagem').textContent = `${nf.format(linhas.length)} ${linhas.length === 1 ? 'achado' : 'achados'}` + (estado.regra ? ` · regra: ${REGRA[estado.regra].nome}` : '');
+  document.getElementById('pag-info').textContent = `Página ${estado.pagina + 1} de ${paginas}`;
+  document.getElementById('ant').disabled = estado.pagina === 0;
+  document.getElementById('prox').disabled = estado.pagina >= paginas - 1;
+}
+
+function abrirAchado(a) {
+  const r = REGRA[a.regra];
+  document.getElementById('gaveta-conteudo').innerHTML = `
+    <span class="selo ${r.gravidade}">Gravidade ${r.gravidade.toLowerCase()}</span>
+    <h3>${escapar(r.nome)}</h3>
+    <dl>
+      <dt>NF-e</dt><dd>nº ${a.numero} · ${a.data.split('-').reverse().join('/')}</dd>
+      <dt>Destinatário</dt><dd>${escapar(a.destinatario)} (${a.uf})</dd>
+      ${a.item ? `<dt>Item</dt><dd>${a.item} · ${escapar(a.produto)}</dd>` : ''}
+      <dt>Encontrado</dt><dd>${escapar(a.detalhe)}</dd>
+      <dt>ICMS em risco</dt><dd>${a.fisc ? brl.format(a.risco) : 'não se aplica (a SEFAZ rejeitaria)'}</dd>
+      <dt>Chave</dt><dd>${a.chave}</dd>
+    </dl>
+    <div class="caixa"><strong>O que a regra verifica</strong>${escapar(r.descricao)}</div>
+    <div class="caixa"><strong>Como corrigir</strong>${escapar(r.corrigir)}</div>
+    <div class="caixa"><strong>Quem pegaria</strong>${escapar(r.quem)}</div>`;
+  document.getElementById('gaveta').classList.add('aberta');
+  document.getElementById('gaveta').setAttribute('aria-hidden', 'false');
+  document.getElementById('fundo').classList.add('aberto');
+}
+function fecharGaveta() {
+  document.getElementById('gaveta').classList.remove('aberta');
+  document.getElementById('gaveta').setAttribute('aria-hidden', 'true');
+  document.getElementById('fundo').classList.remove('aberto');
+}
+
+function listarRegras() {
+  const contagem = {};
+  ACHADOS.forEach((a) => { contagem[a.regra] = (contagem[a.regra] || 0) + 1; });
+  document.getElementById('lista-regras').innerHTML = DADOS.regras.map((r) => `
+    <div class="regra">
+      <h4>${escapar(r.nome)} <span class="selo ${r.gravidade}">${r.gravidade}</span></h4>
+      <div class="quem">${escapar(r.quem)} · ${nf.format(contagem[r.codigo] || 0)} achados no ano</div>
+      <p>${escapar(r.descricao)}</p>
+    </div>`).join('');
+}
+
+function ligarEventos() {
+  document.getElementById('f-mes').addEventListener('change', (e) => { estado.mes = e.target.value; estado.pagina = 0; atualizar(); });
+  document.getElementById('f-uf').addEventListener('change', (e) => { estado.uf = e.target.value; estado.pagina = 0; atualizar(); });
+  document.querySelectorAll('#f-tipo button').forEach((b) => b.addEventListener('click', () => {
+    estado.tipo = b.dataset.v; estado.pagina = 0;
+    document.querySelectorAll('#f-tipo button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    atualizar();
+  }));
+  document.getElementById('limpar').addEventListener('click', () => {
+    Object.assign(estado, { mes: '', uf: '', tipo: 'todos', regra: '', busca: '', pagina: 0 });
+    document.getElementById('f-mes').value = ''; document.getElementById('f-uf').value = ''; document.getElementById('busca').value = '';
+    document.querySelectorAll('#f-tipo button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === 'todos')));
+    atualizar();
+  });
+  grafico('g-regras').on('click', (p) => { estado.regra = estado.regra === p.data.codigo ? '' : p.data.codigo; estado.pagina = 0; atualizar(); document.getElementById('achados').scrollIntoView({ behavior: 'smooth' }); });
+  grafico('g-uf').on('click', (p) => { estado.uf = estado.uf === p.name ? '' : p.name; document.getElementById('f-uf').value = estado.uf; estado.pagina = 0; atualizar(); });
+  document.getElementById('busca').addEventListener('input', (e) => { estado.busca = e.target.value; estado.pagina = 0; desenharTabela(filtrar().achados); });
+  document.querySelectorAll('th[data-c]').forEach((th) => th.addEventListener('click', () => {
+    const c = th.dataset.c; estado.ordem = [c, estado.ordem[0] === c ? -estado.ordem[1] : (c === 'risco' ? -1 : 1)]; desenharTabela(filtrar().achados);
+  }));
+  document.getElementById('ant').addEventListener('click', () => { estado.pagina--; desenharTabela(filtrar().achados); });
+  document.getElementById('prox').addEventListener('click', () => { estado.pagina++; desenharTabela(filtrar().achados); });
+  const abrirLinha = (tr) => tr && tr.dataset.i && abrirAchado(ACHADOS[+tr.dataset.i]);
+  document.getElementById('linhas').addEventListener('click', (e) => abrirLinha(e.target.closest('tr')));
+  document.getElementById('linhas').addEventListener('keydown', (e) => { if (e.key === 'Enter') abrirLinha(e.target.closest('tr')); });
+  document.getElementById('fechar').addEventListener('click', fecharGaveta);
+  document.getElementById('fundo').addEventListener('click', fecharGaveta);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharGaveta(); });
+  document.getElementById('tema').addEventListener('click', () => {
+    const escuro = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = escuro ? 'light' : 'dark';
+    try { localStorage.setItem('tema', document.documentElement.dataset.theme); } catch (e) {}
+    atualizar();
+  });
+  window.addEventListener('resize', () => Object.values(graficos).forEach((g) => g.resize()));
+}
+
+try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+preencherFiltros();
+listarRegras();
+ligarEventos();
+atualizar();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe Id="NFe35250112345678000195550010000000031653000428" versao="4.00">
+    <ide>
+      <cUF>35</cUF>
+      <cNF>65300042</cNF>
+      <natOp>Venda de mercadoria</natOp>
+      <mod>55</mod>
+      <serie>1</serie>
+      <nNF>3</nNF>
+      <dhEmi>2025-01-03T14:42:00-03:00</dhEmi>
+      <tpNF>1</tpNF>
+      <idDest>2</idDest>
+      <tpEmis>1</tpEmis>
+      <cDV>8</cDV>
+      <tpAmb>2</tpAmb>
+      <finNFe>1</finNFe>
+    </ide>
+    <emit>
+      <CNPJ>12345678000195</CNPJ>
+      <xNome>Distribuidora Exemplo de Utilidades Ltda</xNome>
+      <enderEmit>
+        <xMun>São Paulo</xMun>
+        <UF>SP</UF>
+      </enderEmit>
+      <IE>111222333444</IE>
+      <CRT>3</CRT>
+    </emit>
+    <dest>
+      <CNPJ>81330450000144</CNPJ>
+      <xNome>Comercial Mirante Ltda</xNome>
+      <enderDest>
+        <UF>PE</UF>
+      </enderDest>
+      <indIEDest>1</indIEDest>
+    </dest>
+    <det nItem="1">
+      <prod>
+        <cProd>FER-220</cProd>
+        <xProd>Ferro de passar a vapor 220V</xProd>
+        <NCM>85164000</NCM>
+        <CFOP>6102</CFOP>
+        <uCom>UN</uCom>
+        <qCom>48.0000</qCom>
+        <vUnCom>107.98</vUnCom>
+        <vProd>5183.04</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>0</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>5183.04</vBC>
+            <pICMS>7.00</pICMS>
+            <vICMS>362.81</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <det nItem="2">
+      <prod>
+        <cProd>MIC-110</cProd>
+        <xProd>Micro-ondas 20L 110V</xProd>
+        <NCM>85165000</NCM>
+        <CFOP>6102</CFOP>
+        <uCom>UN</uCom>
+        <qCom>6.0000</qCom>
+        <vUnCom>658.78</vUnCom>
+        <vProd>3952.68</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>0</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>3952.68</vBC>
+            <pICMS>7.00</pICMS>
+            <vICMS>276.69</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <det nItem="3">
+      <prod>
+        <cProd>MIC-220</cProd>
+        <xProd>Micro-ondas 20L 220V</xProd>
+        <NCM>85165000</NCM>
+        <CFOP>6102</CFOP>
+        <uCom>UN</uCom>
+        <qCom>6.0000</qCom>
+        <vUnCom>608.31</vUnCom>
+        <vProd>3649.86</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>0</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>3649.86</vBC>
+            <pICMS>7.00</pICMS>
+            <vICMS>255.49</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <det nItem="4">
+      <prod>
+        <cProd>SEC-BIV</cProd>
+        <xProd>Secador de cabelo 1900W bivolt</xProd>
+        <NCM>85163100</NCM>
+        <CFOP>6102</CFOP>
+        <uCom>UN</uCom>
+        <qCom>10.0000</qCom>
+        <vUnCom>154.76</vUnCom>
+        <vProd>1547.60</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>1</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>1547.60</vBC>
+            <pICMS>4.00</pICMS>
+            <vICMS>61.90</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <total>
+      <ICMSTot>
+        <vBC>14333.18</vBC>
+        <vICMS>956.89</vICMS>
+        <vProd>14333.18</vProd>
+        <vDesc>0.00</vDesc>
+        <vNF>14333.18</vNF>
+      </ICMSTot>
+    </total>
+  </infNFe>
+</NFe>

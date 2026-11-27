@@ -1,0 +1,69 @@
+// Medidas do painel de auditoria fiscal — cole cada uma em "Nova medida" na tabela _Medidas.
+// Relacionamentos esperados: veja powerbi/GUIA.md.
+
+Notas Auditadas = COUNTROWS ( fato_nota )
+
+Valor Faturado = SUM ( fato_nota[valor_nota] )
+
+ICMS Destacado = SUM ( fato_nota[valor_icms] )
+
+// Conta notas pela tabela de achados para respeitar o filtro de regra e de gravidade.
+Notas com Inconsistência = DISTINCTCOUNT ( fato_inconsistencia[chave] )
+
+% Notas com Inconsistência = DIVIDE ( [Notas com Inconsistência], [Notas Auditadas] )
+
+Achados = COUNTROWS ( fato_inconsistencia )
+
+// Só os erros que a SEFAZ não barra têm valor em risco (os demais ela rejeitaria).
+ICMS em Risco = SUM ( fato_inconsistencia[valor_em_risco] )
+
+ICMS em Risco % do Destacado = DIVIDE ( [ICMS em Risco], [ICMS Destacado] )
+
+Rejeições Evitadas =
+CALCULATE (
+    DISTINCTCOUNT ( fato_inconsistencia[chave] ),
+    dim_regra[quem_pegaria] = "SEFAZ rejeitaria na transmissão"
+)
+
+Achados Gravidade Alta =
+CALCULATE ( [Achados], dim_regra[gravidade] = "Alta" )
+
+ICMS em Risco Acumulado no Ano =
+TOTALYTD ( [ICMS em Risco], dim_calendario[data] )
+
+% Inconsistência Mês Anterior =
+CALCULATE ( [% Notas com Inconsistência], DATEADD ( dim_calendario[data], -1, MONTH ) )
+
+Variação da Inconsistência (p.p.) =
+VAR atual = [% Notas com Inconsistência]
+VAR anterior = [% Inconsistência Mês Anterior]
+RETURN IF ( NOT ISBLANK ( anterior ), ( atual - anterior ) * 100 )
+
+// Diferença entre o ICMS que deveria ter saído e o destacado, item a item.
+Diferença de ICMS (esperado − destacado) = SUM ( fato_item[diferenca_icms] )
+
+Título do Recorte =
+"Auditoria fiscal · "
+    & IF (
+        ISFILTERED ( dim_calendario[nome_mes] ),
+        SELECTEDVALUE ( dim_calendario[nome_mes], "vários meses" ),
+        "ano inteiro"
+    )
+    & IF ( ISFILTERED ( fato_nota[uf_destino] ), " · " & SELECTEDVALUE ( fato_nota[uf_destino], "várias UFs" ) )
+
+// Texto para um cartão de "resumo escrito" que muda com os filtros.
+Resumo do Recorte =
+VAR notas = [Notas Auditadas]
+VAR erro = [Notas com Inconsistência]
+VAR risco = [ICMS em Risco]
+VAR regraTopo =
+    MAXX ( TOPN ( 1, VALUES ( dim_regra[nome] ), [Achados], DESC ), dim_regra[nome] )
+RETURN
+    IF (
+        notas = 0,
+        "Nenhuma nota neste recorte.",
+        FORMAT ( erro + 0, "#,0" ) & " de " & FORMAT ( notas, "#,0" ) & " notas ("
+            & FORMAT ( DIVIDE ( erro, notas ), "0.0%" ) & ") tinham ao menos um erro. "
+            & "O mais frequente foi " & regraTopo & ". "
+            & "ICMS em risco de autuação: R$ " & FORMAT ( risco + 0, "#,0.00" ) & "."
+    )

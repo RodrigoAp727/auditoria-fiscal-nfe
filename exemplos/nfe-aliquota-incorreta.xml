@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe Id="NFe35250112345678000195550010000000101249399661" versao="4.00">
+    <ide>
+      <cUF>35</cUF>
+      <cNF>24939966</cNF>
+      <natOp>Venda de mercadoria</natOp>
+      <mod>55</mod>
+      <serie>1</serie>
+      <nNF>10</nNF>
+      <dhEmi>2025-01-06T15:57:00-03:00</dhEmi>
+      <tpNF>1</tpNF>
+      <idDest>2</idDest>
+      <tpEmis>1</tpEmis>
+      <cDV>1</cDV>
+      <tpAmb>2</tpAmb>
+      <finNFe>1</finNFe>
+    </ide>
+    <emit>
+      <CNPJ>12345678000195</CNPJ>
+      <xNome>Distribuidora Exemplo de Utilidades Ltda</xNome>
+      <enderEmit>
+        <xMun>São Paulo</xMun>
+        <UF>SP</UF>
+      </enderEmit>
+      <IE>111222333444</IE>
+      <CRT>3</CRT>
+    </emit>
+    <dest>
+      <CNPJ>27426871000128</CNPJ>
+      <xNome>Bazar Mirante Ltda</xNome>
+      <enderDest>
+        <UF>PR</UF>
+      </enderDest>
+      <indIEDest>1</indIEDest>
+    </dest>
+    <det nItem="1">
+      <prod>
+        <cProd>AIR-220</cProd>
+        <xProd>Fritadeira elétrica sem óleo 4L 220V</xProd>
+        <NCM>85166000</NCM>
+        <CFOP>6102</CFOP>
+        <uCom>UN</uCom>
+        <qCom>2.0000</qCom>
+        <vUnCom>360.42</vUnCom>
+        <vProd>720.84</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>1</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>720.84</vBC>
+            <pICMS>12.00</pICMS>
+            <vICMS>86.50</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <det nItem="2">
+      <prod>
+        <cProd>FER-110</cProd>
+        <xProd>Ferro de passar a vapor 110V</xProd>
+        <NCM>85164000</NCM>
+        <CFOP>6102</CFOP>
+        <uCom>UN</uCom>
+        <qCom>24.0000</qCom>
+        <vUnCom>124.52</vUnCom>
+        <vProd>2988.48</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>0</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>2988.48</vBC>
+            <pICMS>12.00</pICMS>
+            <vICMS>358.62</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <det nItem="3">
+      <prod>
+        <cProd>POT-PLA10</cProd>
+        <xProd>Kit potes plásticos herméticos 10 peças</xProd>
+        <NCM>39241000</NCM>
+        <CFOP>6102</CFOP>
+        <uCom>UN</uCom>
+        <qCom>6.0000</qCom>
+        <vUnCom>63.19</vUnCom>
+        <vProd>379.14</vProd>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMS00>
+            <orig>0</orig>
+            <CST>00</CST>
+            <modBC>3</modBC>
+            <vBC>379.14</vBC>
+            <pICMS>12.00</pICMS>
+            <vICMS>45.50</vICMS>
+          </ICMS00>
+        </ICMS>
+      </imposto>
+    </det>
+    <total>
+      <ICMSTot>
+        <vBC>4088.46</vBC>
+        <vICMS>490.62</vICMS>
+        <vProd>4088.46</vProd>
+        <vDesc>0.00</vDesc>
+        <vNF>4088.46</vNF>
+      </ICMSTot>
+    </total>
+  </infNFe>
+</NFe>

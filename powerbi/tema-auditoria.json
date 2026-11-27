@@ -1,0 +1,30 @@
+{
+  "name": "Auditoria Fiscal",
+  "dataColors": ["#0f766e", "#e4572e", "#d99a00", "#4f46e5", "#0891b2", "#65a30d", "#db2777", "#9ca3af"],
+  "background": "#FFFFFF",
+  "foreground": "#0F1F1D",
+  "tableAccent": "#0F766E",
+  "good": "#0F766E",
+  "neutral": "#D99A00",
+  "bad": "#E4572E",
+  "maximum": "#0F766E",
+  "center": "#99F6E4",
+  "minimum": "#F0FDFA",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#0F1F1D" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#5B6B69" },
+    "callout": { "fontFace": "Segoe UI Bold", "fontSize": 26, "color": "#0F1F1D" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8E7" } }, "radius": 12 }],
+        "dropShadow": [{ "show": false }]
+      }
+    },
+    "page": {
+      "*": { "background": [{ "color": { "solid": { "color": "#F6F8F8" } }, "transparency": 0 }] }
+    }
+  }
+}
